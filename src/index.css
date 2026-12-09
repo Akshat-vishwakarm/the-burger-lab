@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --comic-blue: #003b8f;
+    --comic-blue-deep: #002361;
+    --comic-yellow: #ffd400;
+    --comic-orange: #ff6b00;
+    --comic-red: #c42b2b;
+    --comic-ink: #0a1024;
+  }
+
+  html {
+    background-color: var(--comic-blue-deep);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--comic-blue-deep);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Anton', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-condensed {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+/* Comic Pop-Art Ink & Halftone Styling */
+.comic-shadow-sm {
+  box-shadow: 3px 3px 0px #0a1024;
+}
+
+.comic-shadow {
+  box-shadow: 5px 5px 0px #0a1024;
+}
+
+.comic-shadow-lg {
+  box-shadow: 8px 8px 0px #0a1024;
+}
+
+.comic-text-shadow {
+  text-shadow:
+    3px 3px 0px #0a1024,
+    -1px -1px 0px #0a1024,
+    1px -1px 0px #0a1024,
+    -1px 1px 0px #0a1024;
+}
+
+.comic-text-shadow-lg {
+  text-shadow:
+    6px 6px 0px #0a1024,
+    -2px -2px 0px #0a1024,
+    2px -2px 0px #0a1024,
+    -2px 2px 0px #0a1024;
+}
+
+.halftone-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.halftone-dots-dark {
+  background-image: radial-gradient(rgba(10, 16, 36, 0.18) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+.comic-grunge-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
+}
+
+.comic-sunburst {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 212, 0, 0.07) 0deg 9deg,
+    transparent 9deg 18deg
+  );
+}
+
+/* Soft edge masking so the 16:9 comic video melts smoothly into ultrawide / portrait frames */
+.video-edge-blend-desktop {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+}
+
+.video-edge-blend-mobile {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 86%,
+    transparent 100%
+  );
+}
+
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+.animate-float-badge {
+  animation: floatBadge 3.4s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hide scrollbars cleanly while keeping full native scroll mechanics */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #002361;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffd400;
+  border-radius: 999px;
+  border: 2px solid #002361;
+}
